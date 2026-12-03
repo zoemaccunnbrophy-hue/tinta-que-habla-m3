@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoe Mac Cunn Brophy | Portfolio · Comunicación Digital</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23121212%22/><text x=%2250%22 y=%2274%22 font-family=%22Georgia, serif%22 font-weight=%22bold%22 font-size=%2272%22 fill=%22%23F4F1EA%22 text-anchor=%22middle%22>Z</text><circle cx=%2282%22 cy=%2272%22 r=%227%22 fill=%22%23B81D24%22/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #F4F1EA;
+            --bg-white: #FFFFFF;
+            --bg-dark: #121212;
+            --bg-dark-soft: #1B1B1B;
+            --text-dark: #141414;
+            --text-muted: #52504B;
+            --text-light: #F2EFE9;
+            --accent: #B81D24;
+            --accent-gold: #C6A259;
+            --border-light: rgba(20, 20, 20, 0.12);
+            --border-dark: rgba(242, 239, 233, 0.14);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-paper);
+            color: var(--text-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.65;
+        }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; text-decoration: none; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+        /* NAVBAR OSCURA CON IDENTIDAD PROPIA */
+        header {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(18, 18, 18, 0.96);
+            backdrop-filter: blur(10px);
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border-dark);
+        }
+        .nav-inner {
+            display: flex; justify-content: space-between; align-items: center;
+            height: 70px;
+        }
+        .brand {
+            font-family: 'Cinzel', serif; font-weight: 800; font-size: 1.05rem;
+            letter-spacing: 2.5px;
+        }
+        .brand span { color: var(--accent); }
+        nav ul { display: flex; gap: 28px; list-style: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+        nav a:hover { color: var(--accent); }
+
+        /* HERO EDITORIAL */
+        .hero {
+            padding: 88px 0 76px;
+            border-bottom: 1px solid var(--border-light);
+            display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 48px; align-items: center;
+        }
+        .kicker {
+            color: var(--accent); font-size: 0.78rem; font-weight: 700;
+            letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px;
+        }
+        h1 {
+            font-family: 'Cinzel', serif; font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 800; line-height: 1.08; margin-bottom: 20px; color: var(--text-dark);
+        }
+        .hero-desc {
+            font-size: 1.08rem; color: var(--text-muted); max-width: 580px; margin-bottom: 32px;
+        }
+        .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 26px; font-size: 0.82rem; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase; transition: 0.25s;
+            display: inline-block;
+        }
+        .btn-primary { background: var(--bg-dark); color: var(--text-light); }
+        .btn-primary:hover { background: var(--accent); }
+        .btn-outline { border: 1.5px solid var(--text-dark); color: var(--text-dark); }
+        .btn-outline:hover { background: var(--text-dark); color: var(--text-light); }
+
+        .hero-stamp {
+            background: var(--bg-dark); color: var(--text-light);
+            padding: 44px 32px; text-align: center;
+            border-top: 4px solid var(--accent);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+        }
+        .stamp-letters {
+            font-family: 'Cinzel', serif; font-size: 4rem; font-weight: 800;
+            letter-spacing: 4px; line-height: 1;
+        }
+        .stamp-letters span { color: var(--accent); }
+        .stamp-meta {
+            margin-top: 16px; font-size: 0.75rem; letter-spacing: 2.5px;
+            text-transform: uppercase; color: #A6A29A;
+        }
+
+        /* ÍNDICE DE PROYECTOS */
+        .section { padding: 80px 0; border-bottom: 1px solid var(--border-light); }
+        .section-header { margin-bottom: 44px; }
+        .section-header h2 {
+            font-family: 'Cinzel', serif; font-size: 2.1rem; font-weight: 800; margin-bottom: 8px;
+        }
+        .section-header p { color: var(--text-muted); font-size: 1rem; }
+
+        .index-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;
+        }
+        .index-card {
+            background: var(--bg-white); border: 1px solid var(--border-light);
+            padding: 32px; display: flex; flex-direction: column; justify-content: space-between;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .index-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+        .index-num {
+            font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 800;
+            color: var(--accent); margin-bottom: 10px;
+        }
+        .index-card h3 { font-family: 'Cinzel', serif; font-size: 1.5rem; margin-bottom: 10px; }
+        .index-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+        .index-tag {
+            font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1.5px; color: var(--text-dark);
+        }
+
+        /* CASO DE ESTUDIO: TINTA QUE HABLA */
+        .case-study { padding: 88px 0; border-bottom: 1px solid var(--border-light); }
+        .case-top {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            flex-wrap: wrap; gap: 24px; margin-bottom: 36px;
+        }
+        .case-meta { font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+        .case-top h2 { font-family: 'Cinzel', serif; font-size: 2.5rem; font-weight: 800; line-height: 1.1; }
+        .case-lead { font-size: 1.05rem; color: var(--text-muted); max-width: 680px; margin-top: 12px; }
+
+        .showcase-banner {
+            display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 24px; margin-bottom: 48px;
+        }
+        .showcase-frame {
+            background: var(--bg-dark); border: 1px solid var(--border-light); overflow: hidden;
+            height: 360px; position: relative;
+        }
+        .showcase-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .showcase-caption {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            color: #FFF; padding: 18px 20px; font-size: 0.82rem;
+        }
+
+        .three-cols {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px;
+        }
+        .detail-box {
+            background: var(--bg-white); border: 1px solid var(--border-light);
+            border-top: 3px solid var(--text-dark); padding: 28px;
+        }
+        .detail-box.accent-top { border-top-color: var(--accent); }
+        .detail-box h3 { font-family: 'Cinzel', serif; font-size: 1.15rem; margin-bottom: 10px; }
+        .detail-box p { font-size: 0.93rem; color: var(--text-muted); }
+
+        /* GALERÍA CURADA */
+        .sub-title { font-family: 'Cinzel', serif; font-size: 1.35rem; margin-bottom: 8px; }
+        .sub-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; }
+        .gallery-4 {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 48px;
+        }
+        .gal-item {
+            background: var(--bg-white); border: 1px solid var(--border-light); overflow: hidden;
+        }
+        .gal-item img { width: 100%; height: 210px; object-fit: cover; }
+        .gal-item p { padding: 12px 14px; font-size: 0.82rem; color: var(--text-muted); }
+        .gal-item strong { color: var(--text-dark); display: block; margin-bottom: 2px; }
+
+        /* SISTEMA CROMÁTICO */
+        .palette-bar {
+            background: var(--bg-white); border: 1px solid var(--border-light); padding: 28px 32px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;
+        }
+        .swatches { display: flex; gap: 18px; flex-wrap: wrap; }
+        .swatch { display: flex; align-items: center; gap: 12px; }
+        .swatch-dot { width: 38px; height: 38px; border: 1px solid rgba(0,0,0,0.15); }
+        .swatch-info span { display: block; font-size: 0.82rem; font-weight: 700; }
+        .swatch-info small { font-size: 0.78rem; color: var(--text-muted); }
+
+        /* CASO DE ESTUDIO 2: CREMATO (FONDO OSCURO CONTRASTANTE) */
+        .case-dark {
+            background: var(--bg-dark); color: var(--text-light);
+            padding: 88px 0;
+        }
+        .case-dark .case-meta { color: var(--accent-gold); }
+        .case-dark .case-lead { color: #B3AFA8; }
+        .case-dark .detail-box {
+            background: var(--bg-dark-soft); border-color: var(--border-dark);
+            border-top-color: var(--accent-gold);
+        }
+        .case-dark .detail-box p { color: #B3AFA8; }
+        .case-dark .gal-item { background: var(--bg-dark-soft); border-color: var(--border-dark); }
+        .case-dark .gal-item strong { color: var(--text-light); }
+        .case-dark .gal-item p { color: #B3AFA8; }
+        .btn-gold { background: var(--accent-gold); color: #121212; }
+        .btn-gold:hover { background: #DFBC73; }
+
+        .quote-banner {
+            border-left: 3px solid var(--accent-gold);
+            background: var(--bg-dark-soft);
+            padding: 24px 28px; margin-bottom: 40px;
+        }
+        .quote-banner blockquote {
+            font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--text-light); margin-bottom: 6px;
+        }
+        .quote-banner span { font-size: 0.82rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 1.5px; }
+
+        /* SOBRE MÍ */
+        .about-layout {
+            display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 48px; align-items: start;
+        }
+        .about-card {
+            background: var(--bg-white); border: 1px solid var(--border-light); padding: 32px;
+        }
+        .about-badge {
+            width: 84px; height: 84px; background: var(--accent); color: #FFF;
+            font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 24px;
+        }
+        .data-list { list-style: none; }
+        .data-list li {
+            padding: 12px 0; border-bottom: 1px solid var(--border-light);
+            display: flex; justify-content: space-between; font-size: 0.9rem;
+        }
+        .data-list li:last-child { border-bottom: none; }
+        .data-list span { color: var(--text-muted); }
+        .data-list strong { color: var(--text-dark); text-align: right; }
+
+        .about-bio { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 28px; }
+        .skills-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .skill-pill {
+            background: var(--bg-white); border: 1px solid var(--border-light);
+            padding: 8px 16px; font-size: 0.82rem; font-weight: 600;
+        }
+
+        /* CONTACTO Y FOOTER */
+        .contact-section {
+            padding: 80px 0; text-align: center;
+        }
+        .contact-section h2 { font-family: 'Cinzel', serif; font-size: 2.2rem; margin-bottom: 12px; }
+        .contact-section p { color: var(--text-muted); max-width: 520px; margin: 0 auto 28px; }
+        footer {
+            background: var(--bg-dark); color: #9A968F;
+            padding: 36px 0; font-size: 0.85rem;
+        }
+        .footer-inner {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .hero, .showcase-banner, .about-layout, .index-grid { grid-template-columns: 1fr; }
+            .three-cols { grid-template-columns: 1fr; }
+            .gallery-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 540px) {
+            .gallery-4 { grid-template-columns: 1fr; }
+            nav ul { gap: 16px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container nav-inner">
+        <a href="#" class="brand">ZOE MAC CUNN<span>.</span></a>
+        <nav>
+            <ul>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="container hero">
+        <div>
+            <div class="kicker">Portfolio · Comunicación Digital</div>
+            <h1>Zoe Mac Cunn Brophy</h1>
+            <p class="hero-desc">
+                Tengo 19 años y estudio la Licenciatura en Comunicación Digital en la Universidad de Palermo. Desarrollo sistemas de identidad visual, dirección de arte editorial y sitios web con narrativa propia.
+            </p>
+            <div class="btn-group">
+                <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+                <a href="index.html" class="btn btn-outline">Sitio Tinta que Habla</a>
+            </div>
+        </div>
+        <div class="hero-stamp">
+            <div class="stamp-letters">Z<span>.</span>M</div>
+            <div class="stamp-meta">Buenos Aires · 1er Año UP · 2026</div>
+        </div>
+    </section>
+
+    <!-- ÍNDICE DE PROYECTOS -->
+    <section id="proyectos" class="container section">
+        <div class="section-header">
+            <h2>Proyectos Seleccionados</h2>
+            <p>Trabajos integradores desarrollados durante el primer año de la carrera.</p>
+        </div>
+        <div class="index-grid">
+            <a href="#tinta-que-habla" class="index-card">
+                <div>
+                    <div class="index-num">01 · SITIO WEB EDITORIAL</div>
+                    <h3>Tinta que Habla</h3>
+                    <p>Plataforma cultural sobre la historia, los estilos y el simbolismo del tatuaje con estética de revista impresa y galería curada.</p>
+                </div>
+                <span class="index-tag">Contenidos y Creatividad I →</span>
+            </a>
+
+            <a href="#cremato" class="index-card">
+                <div>
+                    <div class="index-num">02 · IDENTIDAD Y PROTOTIPO DIGITAL</div>
+                    <h3>CREMATO — El precio de tenerlo todo</h3>
+                    <p>Proyecto conceptual sobre la crematomanía y la obsesión por el dinero. Universo visual, piezas gráficas y experiencia web interactiva.</p>
+                </div>
+                <span class="index-tag">Diseño y Comunicación Visual →</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- PROYECTO 1: TINTA QUE HABLA -->
+    <article id="tinta-que-habla" class="container case-study">
+        <div class="case-top">
+            <div>
+                <div class="case-meta">Contenidos y Creatividad I · 2026</div>
+                <h2>Tinta que Habla</h2>
+                <p class="case-lead">
+                    Un sitio web editorial dedicado a explorar el tatuaje como lenguaje visual, ritual artesanal y memoria sobre la piel, alejado de los catálogos genéricos.
+                </p>
+            </div>
+            <a href="index.html" class="btn btn-primary" target="_blank">Abrir el sitio web</a>
+        </div>
+
+        <div class="showcase-banner">
+            <div class="showcase-frame">
+                <img src="img/portada.jpg" alt="Portada editorial de Tinta que Habla">
+                <div class="showcase-caption">Portada principal: atmósfera oscura, contraste alto y tipografía romana editorial.</div>
+            </div>
+            <div class="showcase-frame">
+                <img src="img/blackwork.jpg" alt="Detalle de estilo Blackwork">
+                <div class="showcase-caption">Curaduría fotográfica en blanco y negro.</div>
+            </div>
+        </div>
+
+        <div class="three-cols">
+            <div class="detail-box accent-top">
+                <h3>El concepto</h3>
+                <p>La mayoría de las webs de tatuajes saturaban la pantalla sin jerarquía visual. Busqué tratar la tinta con la sobriedad y el respeto de una publicación cultural.</p>
+            </div>
+            <div class="detail-box">
+                <h3>Lo que hice</h3>
+                <p>Diseñé y programé en HTML y CSS un sitio completo con portada, recorrido por estilos históricos, galería curada con vista ampliada y diseño adaptable a celulares.</p>
+            </div>
+            <div class="detail-box">
+                <h3>Identidad visual</h3>
+                <p>Construí un logotipo tipográfico en serifas clásicas (Cinzel) rematado por un punto carmesí que sintetiza la gota de tinta y la precisión de la aguja.</p>
+            </div>
+        </div>
+
+        <h3 class="sub-title">Exploración de estilos en la galería</h3>
+        <p class="sub-desc">Cuatro ejes visuales curados para representar la diversidad técnica del oficio.</p>
+        <div class="gallery-4">
+            <div class="gal-item">
+                <img src="img/blackwork.jpg" alt="Blackwork">
+                <p><strong>Blackwork</strong>Contraste puro y saturación sólida en tinta negra.</p>
+            </div>
+            <div class="gal-item">
+                <img src="img/fineline.jpg" alt="Fine Line">
+                <p><strong>Fine Line</strong>Precisión artesanal y trazo mínimo de aguja fina.</p>
+            </div>
+            <div class="gal-item">
+                <img src="img/neotradicional.jpg" alt="Neotradicional">
+                <p><strong>Neotradicional</strong>Línea definida con profundidad y volumen ilustrativo.</p>
+            </div>
+            <div class="gal-item">
+                <img src="img/simbolismos.jpg" alt="Simbolismos">
+                <p><strong>Simbolismos</strong>Iconografía personal y relatos grabados en la piel.</p>
+            </div>
+        </div>
+
+        <div class="palette-bar">
+            <div>
+                <h3 class="sub-title" style="margin-bottom: 4px;">Sistema Cromático</h3>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Paleta de alto contraste inspirada en tinta, papel y sangre.</p>
+            </div>
+            <div class="swatches">
+                <div class="swatch">
+                    <div class="swatch-dot" style="background: #121212;"></div>
+                    <div class="swatch-info"><span>Carbón</span><small>#121212</small></div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-dot" style="background: #F4F1EA;"></div>
+                    <div class="swatch-info"><span>Papel Marfil</span><small>#F4F1EA</small></div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-dot" style="background: #B81D24;"></div>
+                    <div class="swatch-info"><span>Carmesí</span><small>#B81D24</small></div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- PROYECTO 2: CREMATO -->
+    <article id="cremato" class="case-dark">
+        <div class="container">
+            <div class="case-top">
+                <div>
+                    <div class="case-meta">Diseño y Comunicación Visual · 2026</div>
+                    <h2>CREMATO — El precio de tenerlo todo</h2>
+                    <p class="case-lead">
+                        Proyecto editorial y web conceptual sobre la crematomanía: la obsesión por acumular riqueza y cómo el lujo extremo transforma la identidad y el vínculo con el valor.
+                    </p>
+                </div>
+                <a href="crematomania.html" class="btn btn-gold" target="_blank">Explorar proyecto</a>
+            </div>
+
+            <div class="quote-banner">
+                <blockquote>«Cuando el deseo de poseer deja de ser un medio y se convierte en la única medida del valor.»</blockquote>
+                <span>Eje conceptual · CREMATO</span>
+            </div>
+
+            <div class="three-cols">
+                <div class="detail-box">
+                    <h3>La investigación</h3>
+                    <p>Analicé el fenómeno psicológico de la crematomanía y los códigos visuales del lujo contemporáneo para traducirlos en una narrativa crítica y estética.</p>
+                </div>
+                <div class="detail-box">
+                    <h3>Sistema gráfico</h3>
+                    <p>Desarrollé wireframes, arquitectura de navegación (Inicio, Obsesión, Galería, Impacto), prototipos en Figma y piezas editoriales en negro profundo y dorado.</p>
+                </div>
+                <div class="detail-box">
+                    <h3>Despliegue multimedia</h3>
+                    <p>Diseñé tanto la experiencia web responsive como un sistema de piezas gráficas: portada conceptual, edición en vinilo y kit de comunicación visual.</p>
+                </div>
+            </div>
+
+            <h3 class="sub-title" style="color: var(--text-light);">Piezas visuales del universo CREMATO</h3>
+            <p class="sub-desc" style="color: #B3AFA8;">Dirección de arte aplicada a interfaz web y soporte editorial.</p>
+            <div class="gallery-4">
+                <div class="gal-item">
+                    <img src="img/cremato-hero.png" alt="Hero CREMATO">
+                    <p><strong>Portada Web</strong>Composición principal en negro y oro.</p>
+                </div>
+                <div class="gal-item">
+                    <img src="img/cremato-afiche.jpg" alt="Afiche CREMATO">
+                    <p><strong>Obsesión &amp; Lujo</strong>Exploración visual sobre acumulación.</p>
+                </div>
+                <div class="gal-item">
+                    <img src="img/cremato-vinilo.jpg" alt="Edición Vinilo">
+                    <p><strong>Pieza Editorial</strong>Diseño de tapa conceptual en vinilo.</p>
+                </div>
+                <div class="gal-item">
+                    <img src="img/cremato-libro.jpg" alt="Libro CREMATO">
+                    <p><strong>Sistema Social</strong>Adaptación gráfica para difusión digital.</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="container section">
+        <div class="section-header">
+            <h2>Sobre mí</h2>
+            <p>Perfil académico, enfoque creativo y herramientas de trabajo.</p>
+        </div>
+
+        <div class="about-layout">
+            <div class="about-card">
+                <div class="about-badge">Z.M</div>
+                <ul class="data-list">
+                    <li><span>Nombre</span><strong>Zoe Mac Cunn Brophy</strong></li>
+                    <li><span>Edad</span><strong>19 años</strong></li>
+                    <li><span>Universidad</span><strong>Universidad de Palermo</strong></li>
+                    <li><span>Carrera</span><strong>Lic. en Comunicación Digital</strong></li>
+                    <li><span>Año</span><strong>1er año · 2026</strong></li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="about-bio">
+                    Soy <strong>Zoe Mac Cunn Brophy</strong>, tengo 19 años y curso el primer año de la Licenciatura en Comunicación Digital en la Universidad de Palermo. Me interesa construir proyectos donde la dirección de arte, la tipografía y el desarrollo web trabajen juntos para contar historias con identidad propia.
+                </p>
+
+                <div class="index-grid" style="margin-bottom: 28px;">
+                    <div class="detail-box accent-top">
+                        <h3>Motivaciones</h3>
+                        <p>Me motiva transformar conceptos culturales y visuales en experiencias digitales claras, cuidando cada detalle desde el primer boceto hasta el código final.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h3>Proyecciones</h3>
+                        <p>Seguir creciendo en diseño de interfaces, identidad de marca y dirección creativa multimedia para proyectos musicales, editoriales y culturales.</p>
+                    </div>
+                </div>
+
+                <h3 class="sub-title">Lo que aprendí haciendo</h3>
+                <div class="skills-wrap">
+                    <span class="skill-pill">Diseño web con HTML y CSS</span>
+                    <span class="skill-pill">Wireframes y prototipos en Figma</span>
+                    <span class="skill-pill">Identidad visual y tipografía</span>
+                    <span class="skill-pill">Diseño responsive</span>
+                    <span class="skill-pill">Dirección de arte editorial</span>
+                    <span class="skill-pill">Narrativa y contenido digital</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div style="margin-bottom: 28px;">
+            <a href="https://www.instagram.com/portfolio.zoemaccunn_?dmpr=MTEydDMzYXptZm1nMg%3D%3D&utm_source=qr" target="_blank" rel="noopener" style="font-family: 'Cinzel', serif; font-size: 1.15rem; font-weight: 700; color: var(--accent); border-bottom: 1.5px solid var(--accent); padding-bottom: 3px;">
+                @portfolio.zoemaccunn_
+            </a>
+        </div>
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <span>© 2026 Zoe Mac Cunn Brophy · Licenciatura en Comunicación Digital, Universidad de Palermo</span>
+        <span>Buenos Aires, Argentina</span>
+    </div>
+</footer>
+
+</body>
+</html>
